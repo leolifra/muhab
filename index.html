@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f5f5, #e8e8e8); /* Soft off-white/light gray gradient */
+            color: #1e3a8a; /* Deep sapphire blue */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .card-container {
+            perspective: 1000px;
+            width: 400px;
+            height: 300px;
+            cursor: pointer;
+        }
+
+        .card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s ease-in-out;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .front {
+            background: linear-gradient(145deg, #ffffff, #f0f0f0);
+            border: 2px solid #1e3a8a;
+        }
+
+        .back {
+            background: linear-gradient(145deg, #ffffff, #f0f0f0);
+            border: 2px solid #1e3a8a;
+            transform: rotateY(180deg);
+            text-align: center;
+        }
+
+        .front h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin: 0;
+            color: #1e3a8a;
+        }
+
+        .heart {
+            font-size: 3rem;
+            color: #dc2626; /* Red for heart */
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 5px #dc2626; }
+            to { text-shadow: 0 0 20px #dc2626, 0 0 30px #dc2626; }
+        }
+
+        .back p {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin: 0;
+            color: #1e3a8a;
+        }
+
+        .open-button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #1e3a8a;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .open-button:hover {
+            background: #1e40af;
+        }
+    </style>
+</head>
+<body>
+    <div class="card-container">
+        <div class="card" id="card">
+            <div class="card-face front">
+                <h1>On yOur Special day, I jUst want to sayy...</h1>
+                <div class="heart">❤️</div>
+                <button class="open-button" id="openBtn">Open</button>
+            </div>
+            <div class="card-face back">
+                <p>To the reason behind my endless smile, Happy Birthday!
+                    <br> Happy Birthday to the man who holds my heart, Wahab. 
+                    Your presence in my life is the greatest gift. Wishing you all the peace, all the adventure, 
+                    . <br>
+تُو ہے زندگی کی سب سے حسین دعا،
+اللہ کرے تُو ہمیشہ مسکراتا رہے — آمین۔ 🎉💖 </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const card = document.getElementById('card');
+        const openBtn = document.getElementById('openBtn');
+
+        openBtn.addEventListener('click', () => {
+            gsap.to(card, { rotationY: 180, duration: 1, ease: "power2.inOut" });
+            card.classList.add('flipped');
+        });
+
+        // Optional: Allow clicking the card itself to flip back or toggle
+        card.addEventListener('click', (e) => {
+            if (e.target !== openBtn) {
+                if (card.classList.contains('flipped')) {
+                    gsap.to(card, { rotationY: 0, duration: 1, ease: "power2.inOut" });
+                    card.classList.remove('flipped');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
